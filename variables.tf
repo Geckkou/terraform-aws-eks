@@ -10,12 +10,12 @@ variable "resource_tags" {
   description = "Tags to set for all resources"
   type        = map(string)
   default = {
-    Owner            = "User"
-    Environment      = "NoProd"
-    Application      = "EKS"
-    Name             = "EKS-Module"
-    ApplicationId    = "NA"
-    ManagedBy        = "Terraform"
+    Owner         = "User"
+    Environment   = "NoProd"
+    Application   = "EKS"
+    Name          = "EKS-Module"
+    ApplicationId = "NA"
+    ManagedBy     = "Terraform"
   }
 
   validation {
@@ -194,4 +194,10 @@ variable "eks_addons" {
 variable "additional_iam_policy_arns" {
   description = "List of addicional IAM policies ARNs for the Workers Node Instance Profile"
   type        = list(string)
+}
+
+variable "cluster_admins" {
+  description = "Lista de ARNs IAM (usuários ou roles) que receberão acesso de administrador ao cluster via EKS Access Entry."
+  type        = list(string)
+  default     = []
 }

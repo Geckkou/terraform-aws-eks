@@ -233,16 +233,16 @@ kubectl get nodes
 ## Requirements
 
 | Name | Version |
-|------|---------|
-| [terraform](#requirement\_terraform) | >= 1.9.0 |
-| [aws](#requirement\_aws) | ~> 6.47.0 |
+| ---- | ------- |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 6.47.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| [aws](#provider\_aws) | ~> 6.47.0 |
-| [tls](#provider\_tls) | n/a |
+| ---- | ------- |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 6.47.0 |
+| <a name="provider_tls"></a> [tls](#provider\_tls) | n/a |
 
 ## Modules
 
@@ -251,12 +251,14 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_autoscaling_policy.eks](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/autoscaling_policy) | resource |
 | [aws_autoscaling_policy.memory_autopolicy_down](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/autoscaling_policy) | resource |
 | [aws_autoscaling_policy.memory_autopolicy_up](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/autoscaling_policy) | resource |
 | [aws_cloudwatch_log_group.cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group) | resource |
 | [aws_cloudwatch_metric_alarm.memory_utilization](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_metric_alarm) | resource |
+| [aws_eks_access_entry.admins](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_access_entry) | resource |
+| [aws_eks_access_policy_association.admins](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_access_policy_association) | resource |
 | [aws_eks_addon.asg_mode](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_addon) | resource |
 | [aws_eks_addon.auto_mode](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_addon) | resource |
 | [aws_eks_cluster.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eks_cluster) | resource |
@@ -293,44 +295,45 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
-| [additional\_iam\_policy\_arns](#input\_additional\_iam\_policy\_arns) | List of additional IAM policies ARNs for the Workers Node Instance Profile | `list(string)` | n/a | yes |
-| [auto\_mode](#input\_auto\_mode) | Configuração do EKS Auto Mode. Quando enabled = true, node\_groups e scaling\_period não são necessários. Add-ons incompatíveis (vpc-cni, kube-proxy, aws-ebs-csi-driver) são removidos automaticamente. | `object({ enabled = bool, node_pools = optional(list(string), ["general-purpose", "system"]) })` | `{ enabled = false }` | no |
-| [cluster](#input\_cluster) | Configuração do Cluster EKS | `object({ version = string, enabled_cluster_log_types = list(string), endpoint_private_access = bool, endpoint_public_access = bool, service_ipv4_cidr = string })` | n/a | yes |
-| [cluster\_log\_retention\_in\_days](#input\_cluster\_log\_retention\_in\_days) | Tempo de vida dos logs definido em dias. | `number` | n/a | yes |
-| [cluster\_name](#input\_cluster\_name) | Nome usado na criação dos recursos e do Launch Template | `string` | n/a | yes |
-| [egress\_cidrs](#input\_egress\_cidrs) | Lista de blocos CIDRs permitidos no tráfego de saída. | `list(string)` | n/a | yes |
-| [egress\_ports](#input\_egress\_ports) | Lista de portas de saída. | `list(number)` | n/a | yes |
-| [eks\_addons](#input\_eks\_addons) | Mapa de EKS addons a serem instalados. No Auto Mode, CNI, KUBE-PROXY e CSI são filtrados automaticamente — apenas COREDNS é instalado. | `map(object({...}))` | CSI, CNI, kube-proxy, CoreDNS | no |
-| [ingress\_cidrs](#input\_ingress\_cidrs) | Lista de blocos CIDR permitidos para entrada. Não aceita 0.0.0.0/0. | `list(string)` | n/a | yes |
-| [ingress\_ports](#input\_ingress\_ports) | Lista de portas de entrada. | `list(number)` | n/a | yes |
-| [node\_groups](#input\_node\_groups) | Mapa de configuração dos Node Groups. Obrigatório quando auto\_mode.enabled = false. | `map(object({...}))` | `{}` | no |
-| [private\_subnet\_filter](#input\_private\_subnet\_filter) | Valor da tag para descoberta das subnets privadas. | `string` | n/a | yes |
-| [private\_subnet\_filter\_key](#input\_private\_subnet\_filter\_key) | Chave da tag para descoberta das subnets privadas. | `string` | n/a | yes |
-| [resource\_tags](#input\_resource\_tags) | Tags aplicadas a todos os recursos. Deve conter as chaves obrigatórias: Owner, Environment, Application, Name, ApplicationId, ManagedBy. | `map(string)` | (valores padrão) | no |
-| [scaling\_period](#input\_scaling\_period) | Cooldown periods para políticas de scaling ASG (segundos, mín. 60). Obrigatório quando auto\_mode.enabled = false. | `set(number)` | `null` | no |
-| [vpc\_filter](#input\_vpc\_filter) | Valor da tag para descoberta da VPC. | `string` | n/a | yes |
-| [vpc\_filter\_key](#input\_vpc\_filter\_key) | Chave da tag para descoberta da VPC. | `string` | n/a | yes |
+| ---- | ----------- | ---- | ------- | :------: |
+| <a name="input_additional_iam_policy_arns"></a> [additional\_iam\_policy\_arns](#input\_additional\_iam\_policy\_arns) | List of addicional IAM policies ARNs for the Workers Node Instance Profile | `list(string)` | n/a | yes |
+| <a name="input_auto_mode"></a> [auto\_mode](#input\_auto\_mode) | Configuração do EKS Auto Mode. Quando enabled = true, o AWS gerencia o compute automaticamente — node\_groups e scaling\_period não são necessários. | <pre>object({<br/>    enabled    = bool<br/>    node_pools = optional(list(string), ["general-purpose", "system"])<br/>  })</pre> | <pre>{<br/>  "enabled": false<br/>}</pre> | no |
+| <a name="input_cluster"></a> [cluster](#input\_cluster) | Mapa de configuração do Cluster | <pre>object({<br/>    version                   = string<br/>    enabled_cluster_log_types = list(string)<br/>    endpoint_private_access   = bool<br/>    endpoint_public_access    = bool<br/>    service_ipv4_cidr         = string<br/>  })</pre> | n/a | yes |
+| <a name="input_cluster_admins"></a> [cluster\_admins](#input\_cluster\_admins) | Lista de ARNs IAM (usuários ou roles) que receberão acesso de administrador ao cluster via EKS Access Entry. | `list(string)` | `[]` | no |
+| <a name="input_cluster_log_retention_in_days"></a> [cluster\_log\_retention\_in\_days](#input\_cluster\_log\_retention\_in\_days) | Tempo de vida dos logs definido em dias. | `number` | n/a | yes |
+| <a name="input_cluster_name"></a> [cluster\_name](#input\_cluster\_name) | Nome que será usado na criação de alguns recursos e do Launch Template | `string` | n/a | yes |
+| <a name="input_egress_cidrs"></a> [egress\_cidrs](#input\_egress\_cidrs) | Lista de blocos CIDRs permitidos no tráfego de saída. | `list(string)` | n/a | yes |
+| <a name="input_egress_ports"></a> [egress\_ports](#input\_egress\_ports) | Lista de portas de saida personalizadas que podem acessar o endpoint do servidor. | `list(number)` | n/a | yes |
+| <a name="input_eks_addons"></a> [eks\_addons](#input\_eks\_addons) | Mapa de EKS addons a serem instalados no cluster | <pre>map(object({<br/>    addon_name               = string<br/>    addon_version            = optional(string)<br/>    configuration_values     = optional(string)<br/>    service_account_role_arn = optional(string)<br/>    resolve_conflicts        = optional(string, "OVERWRITE")<br/>  }))</pre> | <pre>{<br/>  "CNI": {<br/>    "addon_name": "vpc-cni"<br/>  },<br/>  "COREDNS": {<br/>    "addon_name": "coredns"<br/>  },<br/>  "CSI": {<br/>    "addon_name": "aws-ebs-csi-driver"<br/>  },<br/>  "KUBE-PROXY": {<br/>    "addon_name": "kube-proxy"<br/>  }<br/>}</pre> | no |
+| <a name="input_ingress_cidrs"></a> [ingress\_cidrs](#input\_ingress\_cidrs) | Lista de blocos CIDR permitidos para o endpoint do servidor. | `list(string)` | n/a | yes |
+| <a name="input_ingress_ports"></a> [ingress\_ports](#input\_ingress\_ports) | Lista de portas de entrada personalizadas que podem acessar o endpoint do servidor. | `list(number)` | n/a | yes |
+| <a name="input_node_groups"></a> [node\_groups](#input\_node\_groups) | Mapa de configuração do NodeGroup. Obrigatório quando auto\_mode.enabled = false. | <pre>map(object({<br/>    desired_size   = number<br/>    min_size       = number<br/>    max_size       = number<br/>    labels         = map(string)<br/>    capacity_type  = string<br/>    ami_id         = optional(string)<br/>    instance_types = list(string)<br/>    device_name    = string<br/>    volume_type    = string<br/>    volume_size    = number<br/>  }))</pre> | `{}` | no |
+| <a name="input_private_subnet_filter"></a> [private\_subnet\_filter](#input\_private\_subnet\_filter) | Valor de tag Subnet para achar a Subnet através de um Data com valor de tag. | `string` | n/a | yes |
+| <a name="input_private_subnet_filter_key"></a> [private\_subnet\_filter\_key](#input\_private\_subnet\_filter\_key) | Subnet tag:(value) Valor para achar uma Subnet através de um Data com chave de tag. | `string` | n/a | yes |
+| <a name="input_resource_tags"></a> [resource\_tags](#input\_resource\_tags) | Tags to set for all resources | `map(string)` | <pre>{<br/>  "Application": "EKS",<br/>  "ApplicationId": "NA",<br/>  "Environment": "NoProd",<br/>  "ManagedBy": "Terraform",<br/>  "Name": "EKS-Module",<br/>  "Owner": "User"<br/>}</pre> | no |
+| <a name="input_scaling_period"></a> [scaling\_period](#input\_scaling\_period) | Cooldown periods for ASG scaling policies (seconds). Obrigatório quando auto\_mode.enabled = false. | `set(number)` | `null` | no |
+| <a name="input_vpc_filter"></a> [vpc\_filter](#input\_vpc\_filter) | Valor de tag VPC para achar a VPC através de um Data com valor de tag. | `string` | n/a | yes |
+| <a name="input_vpc_filter_key"></a> [vpc\_filter\_key](#input\_vpc\_filter\_key) | VPC tag:(value) Valor para achar uma VPC através de um Data com chave de tag. | `string` | n/a | yes |
 
 ## Outputs
 
 | Name | Description |
-|------|-------------|
-| [auto\_mode\_node\_role\_arn](#output\_auto\_mode\_node\_role\_arn) | ARN da role IAM dos nodes do EKS Auto Mode. Null quando auto\_mode.enabled = false. |
-| [cluster\_arn](#output\_cluster\_arn) | EKS Cluster ARN |
-| [cluster\_certificate\_authority](#output\_cluster\_certificate\_authority) | Cluster Certificate Authority |
-| [cluster\_endpoint](#output\_cluster\_endpoint) | Endpoint da API do cluster Kubernetes. |
-| [cluster\_name](#output\_cluster\_name) | Nome do cluster Kubernetes. |
-| [eks\_addons](#output\_eks\_addons) | Installed EKS addons |
-| [node\_group\_asg\_names](#output\_node\_group\_asg\_names) | Map of node group keys to Auto Scaling Group names |
-| [node\_group\_ids](#output\_node\_group\_ids) | Map of EKS node group IDs keyed by node group name |
-| [node\_groups](#output\_node\_groups) | Full EKS node group objects |
-| [node\_instance\_profile](#output\_node\_instance\_profile) | Node Instance Profile |
-| [node\_role\_arn](#output\_node\_role\_arn) | Node Role ARN |
-| [node\_role\_name](#output\_node\_role\_name) | Node Role name |
-| [oidc\_provider\_arn](#output\_oidc\_provider\_arn) | OIDC Provider ARN |
-| [oidc\_provider\_url](#output\_oidc\_provider\_url) | OIDC Provider URL |
-| [private\_subnets\_ids](#output\_private\_subnets\_ids) | IDs das Subnets Privadas |
-| [security\_group\_id](#output\_security\_group\_id) | Security Group ID |
-| [vpc\_id](#output\_vpc\_id) | ID da VPC |
+| ---- | ----------- |
+| <a name="output_auto_mode_node_role_arn"></a> [auto\_mode\_node\_role\_arn](#output\_auto\_mode\_node\_role\_arn) | ARN da role IAM dos nodes do EKS Auto Mode. Null quando auto\_mode.enabled = false. |
+| <a name="output_cluster_arn"></a> [cluster\_arn](#output\_cluster\_arn) | EKS Cluster ARN |
+| <a name="output_cluster_certificate_authority"></a> [cluster\_certificate\_authority](#output\_cluster\_certificate\_authority) | Cluster Certificate Authority |
+| <a name="output_cluster_endpoint"></a> [cluster\_endpoint](#output\_cluster\_endpoint) | Endpoint da API do cluster Kubernetes. |
+| <a name="output_cluster_name"></a> [cluster\_name](#output\_cluster\_name) | Nome do cluster Kubernetes. |
+| <a name="output_eks_addons"></a> [eks\_addons](#output\_eks\_addons) | Installed EKS addons |
+| <a name="output_node_group_asg_names"></a> [node\_group\_asg\_names](#output\_node\_group\_asg\_names) | Map of node group keys to Auto Scaling Group names |
+| <a name="output_node_group_ids"></a> [node\_group\_ids](#output\_node\_group\_ids) | Map of EKS node group IDs keyed by node group name |
+| <a name="output_node_groups"></a> [node\_groups](#output\_node\_groups) | Full EKS node group objects |
+| <a name="output_node_instance_profile"></a> [node\_instance\_profile](#output\_node\_instance\_profile) | Node Instance Profile |
+| <a name="output_node_role_arn"></a> [node\_role\_arn](#output\_node\_role\_arn) | Node Role ARN |
+| <a name="output_node_role_name"></a> [node\_role\_name](#output\_node\_role\_name) | Node Role name |
+| <a name="output_oidc_provider_arn"></a> [oidc\_provider\_arn](#output\_oidc\_provider\_arn) | OIDC Provider ARN |
+| <a name="output_oidc_provider_url"></a> [oidc\_provider\_url](#output\_oidc\_provider\_url) | OIDC Provider URL |
+| <a name="output_private_subnets_ids"></a> [private\_subnets\_ids](#output\_private\_subnets\_ids) | IDs das Subnets Privadas |
+| <a name="output_security_group_id"></a> [security\_group\_id](#output\_security\_group\_id) | Security Group ID |
+| <a name="output_vpc_id"></a> [vpc\_id](#output\_vpc\_id) | ID da VPC |
 <!-- END_TF_DOCS -->
